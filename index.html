@@ -1,380 +1,375 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evertec — Find the right solution for your business</title>
 <style>
-.wrap{padding:1rem 0;max-width:560px;margin:0 auto}
-.tabs{display:flex;gap:0;margin-bottom:1.5rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden}
-.tab{flex:1;padding:.6rem .5rem;font-size:13px;font-weight:500;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);border:none;border-right:0.5px solid var(--color-border-tertiary);transition:background .15s,color .15s;text-align:center}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F5F6F7;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+header{width:100%;background:#1E212C;padding:14px 32px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #FF6C0C}
+.logo-mark{width:32px;height:32px;border-radius:6px;background:#FF6C0C;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.logo-text{font-size:16px;font-weight:600;color:#fff}
+.logo-sub{font-size:12px;color:#7D868C;margin-left:4px}
+main{width:100%;max-width:620px;padding:1.5rem 1rem 4rem}
+.tabs{display:flex;gap:0;margin-bottom:1.25rem;border:1px solid #EAECEE;border-radius:10px;overflow:hidden}
+.tab{flex:1;padding:.6rem .5rem;font-size:12px;font-weight:500;cursor:pointer;background:#F5F6F7;color:#7D868C;border:none;border-right:1px solid #EAECEE;transition:background .15s,color .15s;text-align:center}
 .tab:last-child{border-right:none}
-.tab.active{background:var(--color-background-primary);color:#085041}
-.tab-sub{font-size:11px;font-weight:400;opacity:.7;display:block;margin-top:2px}
-.dt-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem}
-.dt-progress{display:flex;gap:6px;margin-bottom:1.5rem}
-.dt-dot{width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary);transition:background .2s}
-.dt-dot.active{background:#1D9E75}
-.dt-dot.done{background:#9FE1CB}
-.dt-q{font-size:16px;font-weight:500;color:var(--color-text-primary);margin:0 0 1.25rem}
-.dt-opts{display:flex;flex-direction:column;gap:10px}
-.dt-opt{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.75rem 1rem;cursor:pointer;text-align:left;font-size:14px;color:var(--color-text-primary);transition:border-color .15s,background .15s}
-.dt-opt:hover{border-color:var(--color-border-primary);background:var(--color-background-primary)}
-.dt-opt .sub{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
-.dt-checks{display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem}
-.dt-check{display:flex;align-items:center;gap:10px;padding:.6rem .875rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;font-size:14px;color:var(--color-text-primary);background:var(--color-background-secondary);transition:border-color .15s}
-.dt-check:hover{border-color:var(--color-border-primary)}
-.dt-check.checked{border-color:#1D9E75;background:#E1F5EE;color:#085041}
-.dt-check .chkbox{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--color-border-secondary);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.dt-check.checked .chkbox{background:#1D9E75;border-color:#1D9E75}
-.dt-check.checked .chkbox::after{content:'';display:block;width:4px;height:7px;border:1.5px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
-.dt-actions{display:flex;gap:10px;margin-top:1.25rem;align-items:center}
-.btn-next{background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);padding:.6rem 1.25rem;font-size:14px;font-weight:500;cursor:pointer}
-.btn-back{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.6rem 1rem;font-size:14px;color:var(--color-text-secondary);cursor:pointer}
-.btn-back:hover{background:var(--color-background-secondary)}
-.step-lbl{font-size:12px;color:var(--color-text-tertiary);margin-left:auto}
-.res-card{background:var(--color-background-primary);border:2px solid #1D9E75;border-radius:var(--border-radius-lg);padding:1.5rem}
-.res-badge{display:inline-block;font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:1rem;background:#E1F5EE;color:#085041}
-.res-badge.opening{background:#FAEEDA;color:#633806}
-.res-name{font-size:22px;font-weight:500;color:var(--color-text-primary);margin:0 0 .5rem}
-.res-desc{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin:0 0 .75rem}
-.res-note{font-size:13px;color:#633806;background:#FAEEDA;border-radius:var(--border-radius-md);padding:.6rem .875rem;margin-bottom:1.25rem;line-height:1.5}
-.res-cta{background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);padding:.7rem 1.4rem;font-size:14px;font-weight:500;cursor:pointer;margin-right:8px}
-.res-restart{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.7rem 1rem;font-size:14px;color:var(--color-text-secondary);cursor:pointer}
-.res-also{margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary)}
-.res-also-lbl{font-size:12px;color:var(--color-text-tertiary);margin-bottom:.5rem}
+.tab.active{background:#fff;color:#FF6C0C;font-weight:600}
+.tab-sub{font-size:10px;font-weight:400;opacity:.7;display:block;margin-top:1px}
+.dt-card{background:#fff;border:1px solid #EAECEE;border-radius:14px;padding:1.75rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.progress{display:flex;gap:6px;margin-bottom:1.5rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#EAECEE;transition:background .2s}
+.dot.done{background:#7DEBD9}
+.dot.active{background:#00CFB4}
+.question{font-size:18px;font-weight:600;color:#1E212C;line-height:1.4;margin-bottom:1.25rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:#F5F6F7;border:1.5px solid #EAECEE;border-radius:10px;padding:13px 16px;cursor:pointer;text-align:left;font-size:14px;font-weight:500;color:#1E212C;transition:border-color .15s,background .15s;width:100%}
+.opt:hover{border-color:#00CFB4;background:#fff}
+.opt .sub{font-size:12px;color:#7D868C;font-weight:400;margin-top:3px}
+.checks{display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem}
+.chk{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #EAECEE;border-radius:10px;cursor:pointer;font-size:14px;color:#1E212C;background:#F5F6F7;transition:border-color .15s;user-select:none}
+.chk:hover{border-color:#00CFB4}
+.chk.checked{border-color:#00CFB4;background:#E6FAF7;color:#007060}
+.chkbox{width:18px;height:18px;border-radius:4px;border:2px solid #EAECEE;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chk.checked .chkbox{background:#00CFB4;border-color:#00CFB4}
+.chk.checked .chkbox::after{content:'';display:block;width:5px;height:8px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
+.actions{display:flex;gap:10px;margin-top:1.25rem;align-items:center}
+.btn-next{background:#FF6C0C;color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn-next:hover{opacity:.88}
+.btn-back{background:transparent;border:1.5px solid #EAECEE;border-radius:8px;padding:11px 16px;font-size:14px;color:#7D868C;cursor:pointer;transition:background .15s}
+.btn-back:hover{background:#F5F6F7}
+.step-lbl{font-size:12px;color:#7D868C;margin-left:auto}
+.res-card{background:#fff;border:2px solid #00CFB4;border-radius:14px;padding:1.75rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.res-badge{display:inline-block;background:#E6FAF7;color:#007060;font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:1rem}
+.res-badge.opening{background:#FFF0E6;color:#CC5500}
+.res-name{font-size:26px;font-weight:700;color:#1E212C;margin-bottom:.5rem}
+.res-desc{font-size:14px;color:#4C5F71;line-height:1.7;margin-bottom:.75rem}
+.res-note{font-size:13px;color:#CC5500;background:#FFF0E6;border-radius:8px;padding:12px 14px;margin-bottom:1.25rem;line-height:1.5}
+.res-cta{background:#FF6C0C;color:#fff;border:none;border-radius:8px;padding:12px 22px;font-size:14px;font-weight:600;cursor:pointer;margin-right:8px;transition:opacity .15s}
+.res-cta:hover{opacity:.88}
+.res-restart{background:transparent;border:1.5px solid #EAECEE;border-radius:8px;padding:12px 16px;font-size:14px;color:#7D868C;cursor:pointer}
+.res-restart:hover{background:#F5F6F7}
+.res-also{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid #EAECEE}
+.res-also-lbl{font-size:12px;color:#7D868C;margin-bottom:.5rem}
 .res-pills{display:flex;flex-wrap:wrap;gap:6px}
-.res-pill{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--color-text-secondary)}
+.res-pill{background:#F5F6F7;border:1px solid #EAECEE;border-radius:20px;padding:4px 12px;font-size:12px;color:#4C5F71}
 </style>
+</head>
+<body>
 
-<div class="wrap">
+<header>
+  <div class="logo-mark">E</div>
+  <span class="logo-text">Evertec</span>
+  <span class="logo-sub">Find the right solution for your business</span>
+</header>
+
+<main>
   <div class="tabs">
-    <button class="tab active" onclick="switchVersion(0)">V1<span class="tab-sub">Locations first</span></button>
-    <button class="tab" onclick="switchVersion(1)">V2<span class="tab-sub">Industry first</span></button>
-    <button class="tab" onclick="switchVersion(2)">V3<span class="tab-sub">Pain first</span></button>
+    <button class="tab active" onclick="switchV(0)">V1<span class="tab-sub">Locations first</span></button>
+    <button class="tab" onclick="switchV(1)">V2<span class="tab-sub">Industry first</span></button>
+    <button class="tab" onclick="switchV(2)">V3<span class="tab-sub">Pain first</span></button>
   </div>
   <div id="dt-root"></div>
-</div>
+</main>
 
 <script>
-const PRODS={
-  PVOT:{name:'PVOT',desc:'All-in-one POS for restaurants and retail. Orders, payments, inventory, and reporting from a single terminal.'},
-  POYNT:{name:'Poynt',desc:'Smart payment terminal for small merchants. Accepts all payment types with simple built-in reporting.'},
-  POS:{name:'POS',desc:'Standard point-of-sale for in-store retail and service businesses. Reliable and easy to set up.'},
-  mPOS:{name:'mPOS',desc:'Mobile payment solution for businesses on the move. Accept payments anywhere with a smartphone or tablet.'},
-  LINGA:{name:'Linga',desc:'Cloud-based restaurant platform for high-volume operations. POS, KDS, online ordering, loyalty, and multi-location management.'},
-  PLACETOPAY:{name:'Placetopay',desc:'Payment gateway for online and e-commerce. Supports credit cards, digital wallets, and recurring payments.'},
-  ATH:{name:'ATH Business',desc:'Accept ATH Móvil payments at your business. Simple setup, instant transfers, no card reader required.'},
-  SEMI:{name:'Semi-integrated',desc:'Connect Evertec payments to your existing POS or ERP. Keep current tech, gain Evertec\'s network.'},
-  FRAUD:{name:'Fraud prevention',desc:'Real-time transaction monitoring built for large-scale operations. Protects revenue and customers.'},
-  ENTERPRISE:{name:'Payments management',desc:'Enterprise collection and payments platform. Centralizes billing, reconciliation, and reporting.'},
-  GATEWAY:{name:'Payment gateway',desc:'Enterprise gateway for large chains processing high online volumes. Integrates via API.'},
-  TREASURY:{name:'Store & treasury solutions',desc:'Manage cash flow and treasury operations across multiple locations from one platform.'},
+const P={
+  PVOT:      {name:'PVOT',              desc:'All-in-one system for restaurants and retail. Manage orders, accept cards, ATH, contactless, and EBT, track inventory, and get detailed reports — all from one device.'},
+  POYNT:     {name:'Poynt',             desc:'Smart payment terminal for small businesses. Accepts cards, ATH, contactless, and EBT with simple daily reporting built in.'},
+  POS:       {name:'Point of sale',     desc:'Easy-to-use register for in-store businesses. Accept cards, ATH, contactless, and EBT payments.'},
+  mPOS:      {name:'Mobile payments',   desc:'Accept payments anywhere — markets, events, or in the field. Works from your smartphone or tablet. Cards, ATH, and contactless.'},
+  LINGA:     {name:'Linga',             desc:'Cloud-based system for busy restaurants. Handles ordering, kitchen display, online orders, loyalty, and accepts cards, ATH, contactless, and EBT.'},
+  PLACETOPAY:{name:'Online payments',   desc:'Accept payments on your website or app. Supports credit cards, ATH, digital wallets, and recurring billing — with built-in fraud protection.'},
+  ATH:       {name:'ATH Business',      desc:'Accept ATH Móvil payments at your business. Quick setup, instant transfers, no extra hardware needed.'},
+  SEMI:      {name:'Payment integration',desc:'Connect Evertec payment processing to the systems you already use — your register, inventory software, or business platform.'},
+  RISKCENTER:{name:'Riskcenter',        desc:'Real-time monitoring to protect your business from fraud and suspicious transactions across all your locations.'},
+  LINGA_ENT: {name:'Linga',             desc:'Enterprise restaurant management for multiple locations. Centralized reporting, kitchen display, online ordering, and loyalty programs.'},
+  ACUMATICA: {name:'Acumatica',         desc:'Cloud-based business management platform. Connects your financials, operations, and payment processing in one place.'},
+  KIOSKO:    {name:'Kiosko',            desc:'Self-service ordering and payment kiosk. Reduces wait times and lets customers pay their way — cards, ATH, contactless, and EBT.'},
 };
+
 const PMAP={
-  fb_small:{primary:'PVOT',also:['POYNT','ATH']},
-  fb_med:{primary:'PVOT',also:['LINGA']},
-  fb_large:{primary:'LINGA',also:['PVOT']},
-  ecomm:{primary:'PLACETOPAY',also:['ATH']},
-  retail_small:{primary:'POYNT',also:['ATH','POS']},
-  retail_med:{primary:'PVOT',also:['POYNT']},
-  retail_large:{primary:'PVOT',also:['SEMI','PLACETOPAY']},
-  chain:{primary:'SEMI',also:['GATEWAY','FRAUD','ENTERPRISE','TREASURY']},
-  mobile:{primary:'mPOS',also:['ATH','POYNT']},
-  online:{primary:'PLACETOPAY',also:['ATH']},
+  fb_small:    {primary:'PVOT',       also:['POYNT','ATH']},
+  fb_med:      {primary:'PVOT',       also:['LINGA']},
+  fb_large:    {primary:'LINGA',      also:['PVOT','KIOSKO']},
+  ecomm:       {primary:'PLACETOPAY', also:['ATH']},
+  retail_small:{primary:'POYNT',      also:['ATH','POS']},
+  retail_med:  {primary:'PVOT',       also:['POYNT']},
+  retail_large:{primary:'PVOT',       also:['SEMI','PLACETOPAY']},
+  mobile:      {primary:'mPOS',       also:['ATH','POYNT']},
+  online:      {primary:'PLACETOPAY', also:['ATH']},
+  chain:       {primary:'SEMI',       also:['PVOT','LINGA_ENT','RISKCENTER','ACUMATICA','KIOSKO']},
 };
 
-const BIZ_STATUS={
-  q:'Where is your business right now?',type:'single',totalSteps:6,
-  opts:[
-    {label:'Already open and operating',sub:'We process transactions today',next:'__result__',_opening:false},
-    {label:'Opening soon or incorporating',sub:'Getting ready to launch',next:'__result__',_opening:true},
-  ]
-};
-
-const VOLUME_FB={
-  q:'How busy does it get on a typical day?',type:'single',totalSteps:6,
-  opts:[
-    {label:'Calm / steady',sub:'Under 50 customers a day',next:'biz_status',_product:'fb_small'},
-    {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'biz_status',_product:'fb_med'},
-    {label:'Very busy',sub:'Over 200 customers a day',next:'biz_status',_product:'fb_large'},
-  ]
-};
-const VOLUME_RETAIL={
-  q:'How busy does it get on a typical day?',type:'single',totalSteps:6,
-  opts:[
-    {label:'Calm / steady',sub:'Under 50 customers a day',next:'biz_status',_product:'retail_small'},
-    {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'biz_status',_product:'retail_med'},
-    {label:'Very busy',sub:'Over 200 customers a day',next:'biz_status',_product:'retail_large'},
-  ]
-};
-const FB_NEEDS={
-  q:'Which of these do you need? Select all that apply.',type:'multi',totalSteps:6,
-  opts:[
-    {label:'Table ordering / pay at table'},{label:'Online ordering or delivery'},
-    {label:'Kitchen Display System (KDS)'},{label:'Loyalty / rewards program'},
-    {label:'Accept credit cards'},{label:'Mobile / on-the-go payments'},
-    {label:'Inventory management'},{label:'Detailed sales & transaction reports'},
-  ],next:'vol_fb'
-};
-const RETAIL_NEEDS={
-  q:'What do you need? Select all that apply.',type:'multi',totalSteps:6,
-  opts:[
-    {label:'Accept credit cards'},{label:'Mobile / on-the-go payments'},
-    {label:'Inventory management'},{label:'Loyalty / rewards program'},
-    {label:'Online store'},{label:'Accept ATH Móvil'},
-    {label:'Detailed sales & transaction reports'},
-  ],next:'vol_retail'
-};
-const CHAIN_NEEDS={
-  q:'Which of these does your business need? Select all that apply.',type:'multi',totalSteps:5,
-  opts:[
-    {label:'Fraud prevention'},{label:'B2B supplier management'},
-    {label:'Enterprise payment collection'},{label:'Store & treasury management'},
-    {label:'Payment processing at scale'},{label:'Detailed reporting across locations'},
-  ],next:'biz_status'
-};
+const BIZ={q:'Where is your business right now?',type:'single',totalSteps:7,opts:[
+  {label:'Already open and running',        sub:'We are currently serving customers',next:'__result__',_opening:false},
+  {label:'Opening soon or getting started', sub:'Still setting up or in the process',next:'__result__',_opening:true},
+]};
+const VOL_FB={q:'How busy does it get on a typical day?',type:'single',totalSteps:7,opts:[
+  {label:'Calm / steady',   sub:'Under 50 customers a day',      next:'biz',_product:'fb_small'},
+  {label:'Moderately busy', sub:'Around 50–200 customers a day', next:'biz',_product:'fb_med'},
+  {label:'Very busy',       sub:'Over 200 customers a day',      next:'biz',_product:'fb_large'},
+]};
+const VOL_RT={q:'How busy does it get on a typical day?',type:'single',totalSteps:7,opts:[
+  {label:'Calm / steady',   sub:'Under 50 customers a day',      next:'biz',_product:'retail_small'},
+  {label:'Moderately busy', sub:'Around 50–200 customers a day', next:'biz',_product:'retail_med'},
+  {label:'Very busy',       sub:'Over 200 customers a day',      next:'biz',_product:'retail_large'},
+]};
+const FB_TYPE={q:'What type of restaurant or food business?',type:'single',totalSteps:7,opts:[
+  {label:'Food truck',                        next:'fb_needs'},
+  {label:'QSR / Bakery / Cafeteria',          next:'fb_needs'},
+  {label:'Café / Sandwich shop',              next:'fb_needs'},
+  {label:'Casual dining / Family restaurant', next:'fb_needs'},
+  {label:'Bar / Club',                        next:'fb_needs'},
+  {label:'Fine dining',                       next:'fb_needs'},
+]};
+const FB_NEEDS={q:'What do you need? Select all that apply.',type:'multi',totalSteps:7,opts:[
+  {label:'Table ordering / pay at table'},
+  {label:'Online ordering or delivery'},
+  {label:'Kitchen display screen'},
+  {label:'Loyalty / rewards program'},
+  {label:'Accept cards, ATH, contactless, and EBT'},
+  {label:'Take payments outside my location'},
+  {label:'Inventory management'},
+  {label:'Detailed sales and transaction reports'},
+],next:'vol_fb'};
+const RT_NEEDS={q:'What do you need? Select all that apply.',type:'multi',totalSteps:7,opts:[
+  {label:'Accept cards, ATH, contactless, and EBT'},
+  {label:'Take payments outside my location'},
+  {label:'Inventory management'},
+  {label:'Loyalty / rewards program'},
+  {label:'Sell online'},
+  {label:'Accept ATH Móvil'},
+  {label:'Detailed sales and transaction reports'},
+],next:'vol_rt'};
+const CHAIN_SYSTEMS={q:'Do you already have systems in place at your business?',type:'single',totalSteps:7,opts:[
+  {label:'Yes — we have a register, inventory system, or similar',sub:'We want to connect Evertec payments to what we already use',next:'chain_which'},
+  {label:'No — we are looking for a complete solution',          sub:'We need everything from scratch',                           next:'chain_needs'},
+]};
+const CHAIN_WHICH={q:'Which systems are you currently using?',type:'multi',totalSteps:7,opts:[
+  {label:'Cash register or point-of-sale'},
+  {label:'Inventory management system'},
+  {label:'Accounting or finance software'},
+  {label:'Online ordering platform'},
+  {label:'Other business software'},
+],next:'chain_needs'};
+const CHAIN_NEEDS={q:'What does your business need? Select all that apply.',type:'multi',totalSteps:7,opts:[
+  {label:'Accept cards, ATH, contactless, and EBT at all locations'},
+  {label:'Protect against fraud and suspicious transactions'},
+  {label:'Manage suppliers and business-to-business payments'},
+  {label:'Centralize collections and payment reporting'},
+  {label:'Self-service ordering kiosks'},
+  {label:'Restaurant management across locations'},
+  {label:'Cloud-based business management'},
+],next:'biz'};
+const CHANNEL={q:'How do you sell?',type:'single',totalSteps:7,opts:[
+  {label:'In person only',            next:'rt_needs'},
+  {label:'Online only',               next:'biz',_product:'ecomm'},
+  {label:'Both in person and online', next:'rt_needs'},
+]};
 
 const V1={
-  start:{q:'How many locations does your business have?',type:'single',totalSteps:6,opts:[
-    {label:'One location',sub:'Single store, restaurant, or office',next:'v1_industry'},
-    {label:'2 or more locations',sub:'Multiple branches or franchises',next:'v1_chain'},
+  start:{q:'How many locations does your business have?',type:'single',totalSteps:7,opts:[
+    {label:'One location',        sub:'Single store, restaurant, or office',next:'v1_industry'},
+    {label:'2 or more locations', sub:'Multiple branches or franchises',    next:'chain_systems'},
   ]},
-  v1_industry:{q:'What type of business are you?',type:'single',totalSteps:6,opts:[
-    {label:'Restaurant / F&B',sub:'Any food & beverage establishment',next:'v1_fbtype'},
-    {label:'Retail',sub:'Store, boutique, supermarket',next:'v1_channel'},
-    {label:'Services',sub:'Professional services, health, beauty',next:'v1_channel'},
+  v1_industry:{q:'What kind of business do you have?',type:'single',totalSteps:7,opts:[
+    {label:'Restaurant or food business',  next:'fb_type'},
+    {label:'Retail store or shop',         next:'channel'},
+    {label:'Hotel or lodging',             next:'channel'},
+    {label:'Gas station',                  next:'channel'},
+    {label:'School or educational center', next:'channel'},
+    {label:'Entertainment or recreation',  next:'channel'},
+    {label:'Services or other',            next:'channel'},
   ]},
-  v1_fbtype:{q:'What type of restaurant are you?',type:'single',totalSteps:6,opts:[
-    {label:'Food truck',next:'fb_needs'},{label:'QSR / Bakery / Cafeteria',next:'fb_needs'},
-    {label:'Café / Sandwich shop',next:'fb_needs'},{label:'Casual dining / Family restaurant',next:'fb_needs'},
-    {label:'Bar / Club',next:'fb_needs'},{label:'Fine dining',next:'fb_needs'},
-  ]},
-  fb_needs:FB_NEEDS,vol_fb:VOLUME_FB,
-  v1_channel:{q:'How do you sell?',type:'single',totalSteps:6,opts:[
-    {label:'In-store only',next:'retail_needs'},
-    {label:'Online only',next:'biz_status',_product:'ecomm'},
-    {label:'Both in-store and online',next:'retail_needs'},
-  ]},
-  retail_needs:RETAIL_NEEDS,vol_retail:VOLUME_RETAIL,
-  v1_chain:{q:'Do you already have a POS or ERP system in place?',type:'single',totalSteps:5,opts:[
-    {label:'Yes — connect Evertec to our existing system',sub:'Keep current tech, add payments',next:'v1_chain2'},
-    {label:'No — we need a full solution',sub:'Looking for end-to-end platform',next:'v1_chain2'},
-  ]},
-  v1_chain2:{q:'Do you process payments online or need a payment gateway?',type:'single',totalSteps:5,opts:[
-    {label:'Yes',next:'chain_needs'},{label:'No — in-store only',next:'chain_needs'},
-  ]},
-  chain_needs:CHAIN_NEEDS,biz_status:BIZ_STATUS,
+  fb_type:FB_TYPE,fb_needs:FB_NEEDS,vol_fb:VOL_FB,
+  channel:CHANNEL,rt_needs:RT_NEEDS,vol_rt:VOL_RT,
+  chain_systems:CHAIN_SYSTEMS,chain_which:CHAIN_WHICH,chain_needs:CHAIN_NEEDS,biz:BIZ,
 };
 
 const V2={
-  start:{q:'What type of business are you?',type:'single',totalSteps:6,opts:[
-    {label:'Restaurant / F&B',sub:'Any food & beverage establishment',next:'v2_fb_locs'},
-    {label:'Retail',sub:'Store, boutique, supermarket',next:'v2_ret_locs'},
-    {label:'Services',sub:'Professional services, health, beauty',next:'v2_svc_locs'},
+  start:{q:'What kind of business do you have?',type:'single',totalSteps:7,opts:[
+    {label:'Restaurant or food business',  next:'v2_fb_locs'},
+    {label:'Retail store or shop',         next:'v2_locs'},
+    {label:'Hotel or lodging',             next:'v2_locs'},
+    {label:'Gas station',                  next:'v2_locs'},
+    {label:'School or educational center', next:'v2_locs'},
+    {label:'Entertainment or recreation',  next:'v2_locs'},
+    {label:'Services or other',            next:'v2_locs'},
   ]},
-  v2_fb_locs:{q:'How many locations do you have?',type:'single',totalSteps:6,opts:[
-    {label:'One location',next:'v2_fbtype'},
-    {label:'2 or more locations',sub:'Multiple branches or franchises',next:'v2_chain'},
+  v2_fb_locs:{q:'How many locations do you have?',type:'single',totalSteps:7,opts:[
+    {label:'One location',        next:'fb_type'},
+    {label:'2 or more locations', next:'chain_systems'},
   ]},
-  v2_fbtype:{q:'What type of restaurant are you?',type:'single',totalSteps:6,opts:[
-    {label:'Food truck',next:'fb_needs'},{label:'QSR / Bakery / Cafeteria',next:'fb_needs'},
-    {label:'Café / Sandwich shop',next:'fb_needs'},{label:'Casual dining / Family restaurant',next:'fb_needs'},
-    {label:'Bar / Club',next:'fb_needs'},{label:'Fine dining',next:'fb_needs'},
+  v2_locs:{q:'How many locations do you have?',type:'single',totalSteps:7,opts:[
+    {label:'One location',        next:'channel'},
+    {label:'2 or more locations', next:'chain_systems'},
   ]},
-  fb_needs:FB_NEEDS,vol_fb:VOLUME_FB,
-  v2_ret_locs:{q:'How many locations do you have?',type:'single',totalSteps:6,opts:[
-    {label:'One location',next:'v2_channel'},
-    {label:'2 or more locations',sub:'Multiple branches or franchises',next:'v2_chain'},
-  ]},
-  v2_svc_locs:{q:'How many locations do you have?',type:'single',totalSteps:6,opts:[
-    {label:'One location',next:'v2_channel'},
-    {label:'2 or more locations',sub:'Multiple branches or franchises',next:'v2_chain'},
-  ]},
-  v2_channel:{q:'How do you sell?',type:'single',totalSteps:6,opts:[
-    {label:'In-store only',next:'retail_needs'},
-    {label:'Online only',next:'biz_status',_product:'ecomm'},
-    {label:'Both in-store and online',next:'retail_needs'},
-  ]},
-  retail_needs:RETAIL_NEEDS,vol_retail:VOLUME_RETAIL,
-  v2_chain:{q:'Do you already have a POS or ERP system in place?',type:'single',totalSteps:5,opts:[
-    {label:'Yes — connect Evertec to our existing system',sub:'Keep current tech, add payments',next:'v2_chain2'},
-    {label:'No — we need a full solution',next:'v2_chain2'},
-  ]},
-  v2_chain2:{q:'Do you process payments online or need a payment gateway?',type:'single',totalSteps:5,opts:[
-    {label:'Yes',next:'chain_needs'},{label:'No — in-store only',next:'chain_needs'},
-  ]},
-  chain_needs:CHAIN_NEEDS,biz_status:BIZ_STATUS,
+  fb_type:FB_TYPE,fb_needs:FB_NEEDS,vol_fb:VOL_FB,
+  channel:CHANNEL,rt_needs:RT_NEEDS,vol_rt:VOL_RT,
+  chain_systems:CHAIN_SYSTEMS,chain_which:CHAIN_WHICH,chain_needs:CHAIN_NEEDS,biz:BIZ,
 };
 
 const V3={
-  start:{q:'What is your biggest challenge right now?',type:'single',totalSteps:5,opts:[
-    {label:'I need to start accepting payments',sub:'Cards, ATH, contactless — in-store or online',next:'v3_pain_payments'},
-    {label:'My current system is too slow or limited',sub:'Looking to upgrade or switch providers',next:'v3_pain_upgrade'},
-    {label:'I want to sell online',sub:'Launch or improve my e-commerce',next:'v3_pain_online'},
-    {label:'I need to manage multiple locations',sub:'Centralize operations and reporting',next:'v3_chain'},
-    {label:'I need a full restaurant management system',sub:'Orders, kitchen, loyalty, and payments',next:'v3_pain_restaurant'},
+  start:{q:'What is your biggest challenge right now?',type:'single',totalSteps:6,opts:[
+    {label:'I need to start accepting payments',         sub:'Cards, ATH, contactless, or EBT',           next:'v3_pay_ind'},
+    {label:'My current setup is slow or limited',       sub:'Looking to upgrade or switch',               next:'v3_upg_ind'},
+    {label:'I want to sell online',                     sub:'Launch or improve my online sales',          next:'v3_online'},
+    {label:'I manage multiple locations',               sub:'Need to centralize operations and reporting', next:'chain_systems'},
+    {label:'I need a full restaurant management system',sub:'Orders, kitchen, loyalty, and payments',     next:'vol_fb'},
   ]},
-  v3_pain_payments:{q:'How do your customers pay you today?',type:'single',totalSteps:5,opts:[
-    {label:'Mostly cash — I want to add card payments',next:'v3_mobile_q'},
-    {label:'A mix — I want to consolidate everything',next:'v3_volume_retail'},
-    {label:'I\'m just getting started',next:'v3_volume_retail'},
+  v3_pay_ind:{q:'What kind of business do you have?',type:'single',totalSteps:6,opts:[
+    {label:'Restaurant or food business',  next:'v3_mobile'},
+    {label:'Retail store or shop',         next:'v3_mobile'},
+    {label:'Hotel or lodging',             next:'v3_mobile'},
+    {label:'Gas station',                  next:'v3_mobile'},
+    {label:'School or educational center', next:'v3_mobile'},
+    {label:'Entertainment or recreation',  next:'v3_mobile'},
+    {label:'Services or other',            next:'v3_mobile'},
   ]},
-  v3_mobile_q:{q:'Do you ever need to take payments outside your store?',type:'single',totalSteps:5,opts:[
-    {label:'Yes — markets, events, or on the road',next:'biz_status',_product:'mobile'},
-    {label:'No — always from a fixed location',next:'v3_volume_retail'},
+  v3_mobile:{q:'Do you ever need to take payments outside your location?',type:'single',totalSteps:6,opts:[
+    {label:'Yes — at events, markets, or in the field',next:'biz',_product:'mobile'},
+    {label:'No — always from a fixed location',        next:'vol_rt'},
   ]},
-  v3_pain_upgrade:{q:'What does your business sell?',type:'single',totalSteps:5,opts:[
-    {label:'Food & beverages',next:'v3_volume_fb'},
-    {label:'Retail products',next:'v3_volume_retail'},
-    {label:'Services',next:'v3_volume_retail'},
+  v3_upg_ind:{q:'What kind of business do you have?',type:'single',totalSteps:6,opts:[
+    {label:'Restaurant or food business',  next:'vol_fb'},
+    {label:'Retail store or shop',         next:'vol_rt'},
+    {label:'Hotel or lodging',             next:'vol_rt'},
+    {label:'Gas station',                  next:'vol_rt'},
+    {label:'School or educational center', next:'vol_rt'},
+    {label:'Entertainment or recreation',  next:'vol_rt'},
+    {label:'Services or other',            next:'vol_rt'},
   ]},
-  v3_pain_online:{q:'Do you also have a physical store?',type:'single',totalSteps:5,opts:[
-    {label:'Yes — online and in-store',next:'v3_volume_retail'},
-    {label:'No — online only',next:'biz_status',_product:'online'},
+  v3_online:{q:'Do you also have a physical location?',type:'single',totalSteps:6,opts:[
+    {label:'Yes — online and in person',next:'vol_rt'},
+    {label:'No — online only',          next:'biz',_product:'online'},
   ]},
-  v3_pain_restaurant:{q:'How busy does it get on a typical day?',type:'single',totalSteps:5,opts:[
-    {label:'Calm / steady',sub:'Under 50 customers a day',next:'biz_status',_product:'fb_small'},
-    {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'biz_status',_product:'fb_med'},
-    {label:'Very busy',sub:'Over 200 customers a day',next:'biz_status',_product:'fb_large'},
-  ]},
-  v3_volume_fb:{q:'How busy does it get on a typical day?',type:'single',totalSteps:5,opts:[
-    {label:'Calm / steady',sub:'Under 50 customers a day',next:'biz_status',_product:'fb_small'},
-    {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'biz_status',_product:'fb_med'},
-    {label:'Very busy',sub:'Over 200 customers a day',next:'biz_status',_product:'fb_large'},
-  ]},
-  v3_volume_retail:{q:'How busy does it get on a typical day?',type:'single',totalSteps:5,opts:[
-    {label:'Calm / steady',sub:'Under 50 customers a day',next:'biz_status',_product:'retail_small'},
-    {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'biz_status',_product:'retail_med'},
-    {label:'Very busy',sub:'Over 200 customers a day',next:'biz_status',_product:'retail_large'},
-  ]},
-  v3_chain:{q:'Do you already have a POS or ERP system in place?',type:'single',totalSteps:5,opts:[
-    {label:'Yes — connect Evertec to our existing system',sub:'Keep current tech, add payments',next:'v3_chain2'},
-    {label:'No — we need a full solution',next:'v3_chain2'},
-  ]},
-  v3_chain2:{q:'Do you process payments online or need a payment gateway?',type:'single',totalSteps:5,opts:[
-    {label:'Yes',next:'chain_needs'},{label:'No — in-store only',next:'chain_needs'},
-  ]},
-  chain_needs:CHAIN_NEEDS,biz_status:BIZ_STATUS,
+  vol_fb:VOL_FB,vol_rt:VOL_RT,
+  chain_systems:CHAIN_SYSTEMS,chain_which:CHAIN_WHICH,chain_needs:CHAIN_NEEDS,biz:BIZ,
 };
 
-const VERSIONS=[V1,V2,V3];
-let vIdx=0;
-let states=[
-  {history:[],current:'start',answers:{},multiSel:new Set(),pendingProduct:null,isOpening:false},
-  {history:[],current:'start',answers:{},multiSel:new Set(),pendingProduct:null,isOpening:false},
-  {history:[],current:'start',answers:{},multiSel:new Set(),pendingProduct:null,isOpening:false},
+const VS=[V1,V2,V3];
+let vi=0;
+const ST=[
+  {h:[],c:'start',a:{},ms:new Set(),pp:null,op:false},
+  {h:[],c:'start',a:{},ms:new Set(),pp:null,op:false},
+  {h:[],c:'start',a:{},ms:new Set(),pp:null,op:false},
 ];
 
-function switchVersion(i){
-  vIdx=i;
+function switchV(i){
+  vi=i;
   document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
   render();
 }
 
-function getFlow(key){ return VERSIONS[vIdx][key]; }
-function st(){ return states[vIdx]; }
+function F(k){return VS[vi][k];}
+function s(){return ST[vi];}
 
 function render(){
-  const s=st();
-  const node=getFlow(s.current);
-  const root=document.getElementById('dt-root');
-  if(!node||s.current===null){ renderResult(root); return; }
-
-  const total=node.totalSteps||6;
+  const st=s(),node=F(st.c),root=document.getElementById('dt-root');
+  if(!node||st.c===null){renderResult(root);return;}
+  const total=node.totalSteps||7;
   const dots=Array.from({length:total},(_,i)=>{
-    const c=i<s.history.length?'dt-dot done':i===s.history.length?'dt-dot active':'dt-dot';
+    const c=i<st.h.length?'dot done':i===st.h.length?'dot active':'dot';
     return `<div class="${c}"></div>`;
   }).join('');
 
   if(node.type==='multi'){
     root.innerHTML=`
       <div class="dt-card">
-        <div class="dt-progress">${dots}</div>
-        <p class="dt-q">${node.q}</p>
-        <div class="dt-checks">
+        <div class="progress">${dots}</div>
+        <p class="question">${node.q}</p>
+        <div class="checks">
           ${node.opts.map((o,i)=>`
-            <div class="dt-check${s.multiSel.has(i)?' checked':''}" data-i="${i}">
+            <div class="chk${st.ms.has(i)?' checked':''}" data-i="${i}">
               <div class="chkbox"></div><span>${o.label}</span>
             </div>`).join('')}
         </div>
-        <div class="dt-actions">
-          ${s.history.length>0?`<button class="btn-back" id="bb">Back</button>`:''}
+        <div class="actions">
+          ${st.h.length>0?`<button class="btn-back" id="bb">Back</button>`:''}
           <button class="btn-next" id="bn">Continue</button>
-          <span class="step-lbl">Step ${s.history.length+1} of ${total}</span>
+          <span class="step-lbl">Step ${st.h.length+1} of ${total}</span>
         </div>
       </div>`;
-    document.querySelectorAll('.dt-check').forEach(el=>{
+    document.querySelectorAll('.chk').forEach(el=>{
       el.addEventListener('click',()=>{
         const i=+el.dataset.i;
-        s.multiSel.has(i)?s.multiSel.delete(i):s.multiSel.add(i);
-        el.classList.toggle('checked',s.multiSel.has(i));
+        st.ms.has(i)?st.ms.delete(i):st.ms.add(i);
+        el.classList.toggle('checked',st.ms.has(i));
       });
     });
     document.getElementById('bn').addEventListener('click',()=>{
-      s.answers[s.current]=[...s.multiSel].map(i=>node.opts[i].label);
-      s.history.push(s.current); s.current=node.next; s.multiSel=new Set(); render();
+      st.a[st.c]=[...st.ms].map(i=>node.opts[i].label);
+      st.h.push(st.c);st.c=node.next;st.ms=new Set();render();
     });
-  } else {
+  }else{
     root.innerHTML=`
       <div class="dt-card">
-        <div class="dt-progress">${dots}</div>
-        <p class="dt-q">${node.q}</p>
-        <div class="dt-opts">
+        <div class="progress">${dots}</div>
+        <p class="question">${node.q}</p>
+        <div class="opts">
           ${node.opts.map((o,i)=>`
-            <button class="dt-opt" data-i="${i}">
+            <button class="opt" data-i="${i}">
               ${o.label}${o.sub?`<div class="sub">${o.sub}</div>`:''}
             </button>`).join('')}
         </div>
-        <div class="dt-actions" style="margin-top:1rem">
-          ${s.history.length>0?`<button class="btn-back" id="bb">Back</button>`:''}
-          <span class="step-lbl">Step ${s.history.length+1} of ${total}</span>
+        <div class="actions" style="margin-top:1rem">
+          ${st.h.length>0?`<button class="btn-back" id="bb">Back</button>`:''}
+          <span class="step-lbl">Step ${st.h.length+1} of ${total}</span>
         </div>
       </div>`;
-    document.querySelectorAll('.dt-opt').forEach(el=>{
+    document.querySelectorAll('.opt').forEach(el=>{
       el.addEventListener('click',()=>{
         const opt=node.opts[+el.dataset.i];
-        s.answers[s.current]=opt.label;
-        if(opt._product) s.pendingProduct=opt._product;
-        if(opt._opening!==undefined) s.isOpening=opt._opening;
-        s.history.push(s.current);
-        s.current=opt.next==='__result__'?null:opt.next;
-        s.multiSel=new Set(); render();
+        st.a[st.c]=opt.label;
+        if(opt._product!==undefined)st.pp=opt._product;
+        if(opt._opening!==undefined)st.op=opt._opening;
+        st.h.push(st.c);
+        st.c=opt.next==='__result__'?null:opt.next;
+        st.ms=new Set();render();
       });
     });
   }
-
   const bb=document.getElementById('bb');
-  if(bb) bb.addEventListener('click',()=>{ s.current=s.history.pop(); s.multiSel=new Set(); render(); });
+  if(bb)bb.addEventListener('click',()=>{st.c=st.h.pop();st.ms=new Set();render();});
 }
 
 function renderResult(root){
-  const s=st();
-  const key=s.pendingProduct||'chain';
-  const map=PMAP[key]||PMAP['chain'];
-  const primary=PRODS[map.primary];
-  const also=(map.also||[]).map(k=>PRODS[k]).filter(Boolean);
-  const badgeText=s.isOpening?'Great timing — we\'ll get you set up from day one':'Recommended for you';
-  const badgeCls=s.isOpening?'res-badge opening':'res-badge';
-  const noteHtml=s.isOpening?`<div class="res-note">Since you're just getting started, our team can guide you through the full onboarding process and have you ready to take payments on day one.</div>`:'';
-
+  const st=s();
+  const map=PMAP[st.pp||'chain']||PMAP['chain'];
+  const primary=P[map.primary];
+  const also=(map.also||[]).map(k=>P[k]).filter(Boolean);
+  const badgeText=st.op?"Great timing — we'll get you set up from day one":'Recommended for you';
+  const noteHtml=st.op?`<div class="res-note">Since you're just getting started, our team can walk you through the full setup and have you ready to accept payments from day one.</div>`:'';
   root.innerHTML=`
     <div class="res-card">
-      <div class="${badgeCls}">${badgeText}</div>
+      <div class="res-badge${st.op?' opening':''}">${badgeText}</div>
       <p class="res-name">${primary.name}</p>
       <p class="res-desc">${primary.desc}</p>
       ${noteHtml}
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <button class="res-cta" onclick="sendPrompt('I want to learn more about ${primary.name} from Evertec and how to get started')">Contact us ↗</button>
+        <button class="res-cta">Contact us →</button>
         <button class="res-restart" id="restart">Start over</button>
       </div>
-      ${also.length?`<div class="res-also"><div class="res-also-lbl">Also worth exploring</div><div class="res-pills">${also.map(p=>`<span class="res-pill">${p.name}</span>`).join('')}</div></div>`:''}
+      ${also.length?`
+      <div class="res-also">
+        <div class="res-also-lbl">Also worth exploring</div>
+        <div class="res-pills">${also.map(p=>`<span class="res-pill">${p.name}</span>`).join('')}</div>
+      </div>`:''}
     </div>
-    <div style="margin-top:1rem"><button class="btn-back" id="bb-res">Back</button></div>`;
-
+    <div style="margin-top:1rem">
+      <button class="btn-back" id="bb-res">Back</button>
+    </div>`;
   document.getElementById('restart').addEventListener('click',()=>{
-    states[vIdx]={history:[],current:'start',answers:{},multiSel:new Set(),pendingProduct:null,isOpening:false};
-    render();
+    ST[vi]={h:[],c:'start',a:{},ms:new Set(),pp:null,op:false};render();
   });
   document.getElementById('bb-res').addEventListener('click',()=>{
-    s.current=s.history.pop(); s.multiSel=new Set(); render();
+    st.c=st.h.pop();st.ms=new Set();render();
   });
 }
 
 render();
 </script>
+</body>
+</html>
